@@ -1,0 +1,11 @@
+MUTANTE 0.4.0 · prueba para macOS 12 o posterior en Apple Silicon
+Cierra Live y respalda cualquier MUTANTE.vst3 previo. Elige una sola vía.
+
+1. El .pkg instala para todos los usuarios en /Library/Audio/Plug-Ins/VST3/. Requiere autorización del administrador.
+2. Para instalación individual, descomprime el ZIP del plugin y copia el paquete MUTANTE.vst3 completo. En Finder pulsa Cmd+Shift+G e introduce ~/Library/Audio/Plug-Ins/VST3/. Crea la carpeta VST3 si falta.
+
+El instalador carece de firma de distribución Apple y el plugin tiene firma local. macOS podría bloquearlos. Si ocurre, no desactives Gatekeeper. Solicita una versión firmada y notarizada o compila desde las fuentes de confianza.
+
+Abre Live 12, activa la carpeta de sistema VST3 en los ajustes de Plug-ins y vuelve a escanear. Inserta MUTANTE en una pista MIDI vacía. Empieza con volumen bajo y pulsa Play con RUN encendido. Prueba MUTATE B y REWIND. Guarda y reabre el set. Verifica estabilidad antes de tocar en vivo.
+
+Para retirar el plugin cierra Live y mueve únicamente MUTANTE.vst3 desde la carpeta elegida a la Papelera.
