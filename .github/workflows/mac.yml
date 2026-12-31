@@ -23,7 +23,7 @@ jobs:
         run: bash Compilar.command
       - uses: actions/upload-artifact@v4
         with:
-          name: MUTANTE-0.4.0-macOS-${{ runner.arch }}
+          name: MUTANTE-0.5.0-macOS-${{ runner.arch }}
           path: dist/
           if-no-files-found: error
           retention-days: 14

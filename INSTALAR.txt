@@ -1,4 +1,4 @@
-MUTANTE 0.4.0 · prueba para macOS 12 o posterior en Apple Silicon
+MUTANTE 0.5.0 · prueba para macOS 12 o posterior en Apple Silicon
 La variante universal también contiene código x86_64. Consulta results.txt para conocer la arquitectura de las pruebas de ejecución.
 Cierra Live y respalda cualquier MUTANTE.vst3 previo. Elige una sola vía.
 

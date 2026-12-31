@@ -1,4 +1,4 @@
-# MUTANTE 0.4.0 · beta de código fuente
+# MUTANTE 0.5.0 · beta de código fuente
 Instrumento estéreo VST3 para Mac arm64. La compilación en Intel produce un paquete universal con slices x86_64 y arm64; la prueba de ejecución del plugin se realiza en el procesador del runner. Objetivo de uso en Ableton Live 12. Conserva el identificador de la 0.1. Respalda tus proyectos y evita instalar dos versiones al mismo tiempo. El motor cambió y los proyectos previos sonarán distintos.
 
 Para compilar en GitHub Actions, lee CLAUDE.md. El flujo está en .github/workflows/mac.yml. Para instalar el resultado consulta INSTALAR.txt.

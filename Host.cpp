@@ -38,8 +38,9 @@ int main(int argc, char **argv) {
     return 5;
   p->setStateInformation(state.getData(), int(state.getSize()));
   std::unique_ptr<AudioProcessorEditor> editor(p->createEditorIfNeeded());
-  if (!editor)
+  if (!editor || editor->getWidth() <= 0 || editor->getHeight() <= 0)
     return 6;
+  std::cout << "VST3 editor " << editor->getWidth() << " x " << editor->getHeight() << std::endl;
   editor.reset();
   AudioBuffer<float> buffer(2, 128);
   MidiBuffer midi;
