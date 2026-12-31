@@ -2,7 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="/opt/homebrew/bin:/Applications/CMake.app/Contents/bin:$PATH"
-[[ "$(uname -s)-$(uname -m)" == Darwin-arm64 ]] || { echo "Se necesita macOS arm64 nativo."; exit 1; }
+[[ "$(uname -s)" == Darwin ]] || { echo "Se necesita macOS."; exit 1; }
+host_arch="$(uname -m)"
+case "$host_arch" in
+  arm64) target_arch="arm64"; suffix="arm64";;
+  x86_64) target_arch="x86_64;arm64"; suffix="universal";;
+  *) echo "Arquitectura no soportada: $host_arch"; exit 1;;
+esac
 xcodebuild -version
 cmake --version
 mkdir -p build
@@ -13,20 +19,23 @@ if [[ ! -d JUCE ]]; then
   mv build/JUCE-8.0.6 JUCE
 fi
 xcrun clang++ -std=c++17 -O2 Tests.cpp -o build/prueba
-build/prueba | tee build/results.txt
-cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+printf "Runner de pruebas: %s\n" "$host_arch" | tee build/results.txt
+build/prueba | tee -a build/results.txt
+cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="$target_arch" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
 cmake --build build --config Release --target Mutante_VST3 --parallel 2
 cmake --build build --config Release --target CheckMutante --parallel 2
 vst="$PWD/build/Mutante_artefacts/Release/VST3/MUTANTE.vst3"
 host="$PWD/build/CheckMutante_artefacts/Release/CheckMutante"
 lipo -verify_arch arm64 "$vst/Contents/MacOS/MUTANTE"
+if [[ "$suffix" == universal ]]; then lipo -verify_arch x86_64 "$vst/Contents/MacOS/MUTANTE"; fi
+lipo -archs "$vst/Contents/MacOS/MUTANTE" | tee -a build/results.txt
 codesign --force --sign - "$vst"
 codesign --verify --strict "$vst"
 "$host" "$vst" | tee -a build/results.txt
 work="$(mktemp -d "$PWD/build/stage.XXXXXX")"
 mkdir -p "$work/root" "$work/out"
 ditto "$vst" "$work/root/MUTANTE.vst3"
-base=MUTANTE-0.4.0-arm64
+base="MUTANTE-0.4.0-$suffix"
 pkgbuild --root "$work/root" --install-location /Library/Audio/Plug-Ins/VST3 --identifier com.mutante.instrument.pkg --version 0.4.0 --ownership recommended "$work/out/$base.pkg"
 pkgutil --payload-files "$work/out/$base.pkg" > "$work/files"
 grep -F 'MUTANTE.vst3/Contents/MacOS/MUTANTE' "$work/files"
