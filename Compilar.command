@@ -26,9 +26,11 @@ cmake --build build --config Release --target Mutante_VST3 --parallel 2
 cmake --build build --config Release --target CheckMutante --parallel 2
 vst="$PWD/build/Mutante_artefacts/Release/VST3/MUTANTE.vst3"
 host="$PWD/build/CheckMutante_artefacts/Release/CheckMutante"
-lipo -verify_arch arm64 "$vst/Contents/MacOS/MUTANTE"
-if [[ "$suffix" == universal ]]; then lipo -verify_arch x86_64 "$vst/Contents/MacOS/MUTANTE"; fi
-lipo -archs "$vst/Contents/MacOS/MUTANTE" | tee -a build/results.txt
+binary="$vst/Contents/MacOS/MUTANTE"
+[[ -x "$binary" && -x "$host" ]]
+lipo "$binary" -verify_arch arm64
+if [[ "$suffix" == universal ]]; then lipo "$binary" -verify_arch x86_64; fi
+lipo "$binary" -archs | tee -a build/results.txt
 codesign --force --sign - "$vst"
 codesign --verify --strict "$vst"
 "$host" "$vst" | tee -a build/results.txt
