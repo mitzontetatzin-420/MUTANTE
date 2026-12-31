@@ -297,7 +297,8 @@ public:
       g.fillRoundedRectangle(float(x), float(y), float(w), float(h), 4);
     };
     text("MUTANTE", 15, 11, 197, 48, ink, 36);
-    text("SYNTH   /   RHYTHM     0.4", 21, 55, 180, 19, purple, 12);
+    text("by Natural Waves", 21, 55, 180, 19, purple, 14);
+    text("SYNTH / RHYTHM  0.4", 21, 75, 180, 14, ink.withAlpha(.65f), 9);
     for (int j = 0; j < 6; j++) {
       Path path;
       for (int k = 0; k <= 100; k++) {
